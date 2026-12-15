@@ -15,8 +15,8 @@ import { istd } from './model/student';
 
 export class AppComponent {
 
-  title = 'basic';
+  // title = 'basic';
 
-  students: istd[] = students;
+  // students: istd[] = students;
 
 }

@@ -1,0 +1,200 @@
+<div class="container">
+      <div class="row mt-4">
+            <div class="col-md-12 offset-md mt-2">
+                  <div class="card h-100">
+                        <div class="pt-4 pb-4">
+                              <h3 class="text-center text-dark "><strong>REACTIVE FORM</strong></h3>
+                        </div>
+                        <!-- <hr class="hr"> -->
+                        <div class="card-body">
+                              <div class="row">
+                                    <div class="col-md-6 offset-md">
+                                          <form [formGroup]="Signupform" (ngSubmit)="onsubmit()">
+                                                <div class="form-group">
+                                                      <label for="username"><strong>Username*</strong></label>
+                                                      <input formControlName="username" type="text"
+                                                            class="form-control underline-input" id="username" value=""
+                                                            name="username">
+                                                      <strong class="text-danger"
+                                                            *ngIf="username.touched && username.hasError('required')">
+                                                            username is
+                                                            required</strong>
+                                                      <strong class="text-danger"
+                                                            *ngIf="username.dirty && username.hasError('minlength')">
+                                                            Actual
+                                                            length
+                                                            of the username is
+                                                            {{username.errors?.['minlength'].actualLength}}
+                                                            and
+                                                            the required length is
+                                                            {{username.errors?.['minlength'].requiredLength}}</strong>
+                                                      <strong class="text-danger"
+                                                            *ngIf="username.dirty && username.hasError('maxlength')">
+                                                            maximum
+                                                            12
+                                                            letters only </strong>
+                                                      <strong class="text-danger"
+                                                            *ngIf="username.dirty && username.hasError('pattern')"> Only
+                                                            letters are
+                                                            allowed. </strong>
+                                                </div>
+
+                                                <div class="form-group">
+                                                      <label for="e-mail"><strong>E-mail*</strong></label>
+                                                      <div class="position-relative">
+                                                      <input formControlName="email" type="text"
+                                                            class="form-control underline-input" id="e-mail" value=""
+                                                            name="e-mail" > 
+                                                             <i class="bi bi-envelope email-icon"></i>  
+                                                         </div>  
+                                                      <strong class="text-danger"
+                                                            *ngIf="email.touched&& email.hasError('required')">e-mail is
+                                                            required</strong>
+                                                      <strong class="text-danger"
+                                                            *ngIf="email.dirty&&email.hasError('pattern')">wrong
+                                                            pattern</strong>
+                                                </div>
+
+
+                                                <div class="form-group">
+                                                      <label for="empid"><strong>Emp Id*</strong></label>
+                                                      <input formControlName="EmpId" type="text"
+                                                            class="form-control underline-input" id="empid" name="EmpId"
+                                                            placeholder="EMP12234">
+                                                      <strong class="text-danger"
+                                                            *ngIf="EmpId.touched&& EmpId.hasError('required')">EmpId is
+                                                            required</strong>
+                                                      <strong class="text-danger"
+                                                            *ngIf="EmpId.dirty&&EmpId.hasError('pattern')">wrong
+                                                            pattern</strong>
+                                                </div>
+                                                <div class="form-group mt-4">
+                                                      <label [for]="gender" class="mr-2"
+                                                            *ngFor="let gender of GenderArr">
+                                                            <input type="radio" [id]="gender" [value]="gender"
+                                                                  formControlName="Gender">
+                                                            {{gender}}
+                                                      </label>
+                                                </div>
+
+                                                <div class="row mt-4">
+                                                      <div class="col-md-4 offset-md mr-5 ml-4 " formGroupName="CurrentAddress">
+                                                            <h3 class="text-center  mb-4">Current Address</h3>
+
+                                                            <div class="form-group">
+                                                                  <label for="Country">Country</label>
+                                                                  <input formControlName="Country" class="input"
+                                                                        id="Country" type="text" name="Country"
+                                                                        placeholder="">
+                                                                  <!-- <strong class="text-danger" *ngIf="">Country is
+                                                                        required</strong> -->
+                                                            </div>
+
+                                                            <div class="form-group">
+                                                                  <label for="state">State</label>
+                                                                  <input formControlName="State" class="input" id="state" type="text"
+                                                                        placeholder="">
+                                                            </div>
+
+                                                            <div class="form-group">
+                                                                  <label for="city">City</label>
+                                                                  <input formControlName="City" class="input" id="city" type="text"
+                                                                        placeholder="">
+                                                            </div>
+
+                                                            <div class="form-group">
+                                                                  <label for="pin">Pin</label>
+                                                                  <input formControlName="Pincode" class="input" id="pin" type="text"
+                                                                        placeholder="">
+                                                            </div>
+                                                      </div>
+
+
+
+                                                      <div class="col-md-4 ml-5" formGroupName="PermenentAddress">
+                                                            <h3 class="text-center ml-2  mb-4">Permenent Address</h3>
+
+                                                            <div class="form-group">
+                                                                  <label for="pCountry">Country</label>
+                                                                  <input formControlName="Country" class="input" id="pCountry"
+                                                                        type="text" placeholder="">
+                                                            </div>
+
+                                                            <div class="form-group">
+                                                                  <label for="pstate">State</label>
+                                                                  <input formControlName="State" class="input" id="pstate" type="text"
+                                                                        placeholder="">
+                                                            </div>
+
+                                                            <div class="form-group">
+                                                                  <label for="pcity">City</label>
+                                                                  <input formControlName="City" class="input" id="pcity" type="text"
+                                                                        placeholder="">
+                                                            </div>
+
+                                                            <div class="form-group">
+                                                                  <label for="ppin">Pin</label>
+                                                                  <input formControlName="Pincode" class="input" id="ppin" type="text"
+                                                                        placeholder="">
+                                                            </div>
+                                                      </div>
+
+                                                         <div class="form-group">
+                                                              <label for="IsAddressSame" class="ml-4"> 
+                                                                  <input formControlName="IsAddressSame" id="IsAddressSame" class="mr-2" type="checkbox">
+                                                                  Is Address Same
+                                                               </label>
+                                                         </div>
+                                                </div>
+                                                
+                                                <!-- in the direct row -->
+                                                <div class="form-group d-flex justify-content-center">
+                                                      <button class="text-white btn btn-sm w-100  mt-4">sign-up</button>
+                                                </div>
+
+                                          </form>
+                                    </div>
+
+
+                                    <div class="col-md-6">
+
+
+                                          <h2 class="">
+                                                Welcome to My World! 👋
+                                          </h2>
+
+                                          <h4 class="mt-3">Hey, I'm Azhar!</h4>
+
+                                          <p>
+                                                I'm glad to have you here. Every great journey
+                                                begins with a small step, and creating an account
+                                                is your first step towards something amazing.
+                                          </p>
+
+                                          <p>
+                                                Join our community, explore new possibilities,
+                                                and make every moment count. We believe in keeping
+                                                things simple, secure, and meaningful.
+                                          </p>
+
+                                          <p>
+                                                So, what are you waiting for? Sign up today
+                                                and let's make something great happen together!
+                                          </p>
+
+                                          <h5 class=" mt-3">
+                                                Dream big, start small, and make it happen.
+                                          </h5>
+
+                                          <p class="text-muted">— Azhar ❤️</p>
+
+                                          <img src="\assets\img\undraw_connected_k5cz.svg" class="signup-img" alt="Signup">
+
+                                    </div>
+                              </div>
+
+                        </div>
+                  </div>
+            </div>
+      </div>
+</div>
